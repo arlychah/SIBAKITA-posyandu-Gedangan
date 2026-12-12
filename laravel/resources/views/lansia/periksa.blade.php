@@ -28,7 +28,10 @@
             </div>
         </div>
         <a href="{{ url("/warga/{$lansia->warga->id}") }}" class="btn btn-outline-secondary w-100 mb-3">
-            <i class="bi bi-arrow-left me-2"></i>Kembali ke Detail
+            <i class="bi bi-person-vcard me-2"></i>Detail Profil
+        </a>
+        <a href="{{ route('dashboard.kader', ['kategori' => 'lansia']) }}" class="btn btn-success text-white w-100 mb-3">
+            <i class="bi bi-clipboard2-pulse me-2"></i>Kembali ke Entri Pemeriksaan
         </a>
     </div>
     <div class="col-lg-9">

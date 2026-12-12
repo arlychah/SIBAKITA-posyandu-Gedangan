@@ -241,10 +241,13 @@
                     </a>
                 @endif
 
-                @if($currentRole === 'petugas')
+                @if($currentRole === 'kader')
                     <a href="{{ route('warga.create') }}" class="nav-link">
                         <i class="bi bi-person-plus-fill"></i> Registrasi Warga
                     </a>
+                @endif
+
+                @if($currentRole === 'petugas')
                     <h6 class="sidebar-heading text-white-50 px-4 mt-4 mb-2" style="font-size: 0.75rem; letter-spacing: 1px;">TINJAUAN</h6>
                     <a href="{{ route('verifikasi.index') }}" class="nav-link">
                         <i class="bi bi-clipboard-check"></i> Verifikasi pemeriksaan

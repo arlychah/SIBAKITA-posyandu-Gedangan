@@ -31,9 +31,12 @@ Route::middleware(['auth', 'role:kader,petugas'])->group(function () {
     Route::get('/warga/{id}', [WargaController::class, 'show'])->whereNumber('id')->name('warga.show');
 });
 
-Route::middleware(['auth', 'role:petugas'])->group(function () {
+Route::middleware(['auth', 'role:kader'])->group(function () {
     Route::get('/warga/tambah', [WargaController::class, 'create'])->name('warga.create');
     Route::post('/warga/tambah', [WargaController::class, 'store'])->name('warga.store');
+});
+
+Route::middleware(['auth', 'role:petugas'])->group(function () {
     Route::get('/warga/{id}/edit', [WargaController::class, 'edit'])->whereNumber('id')->name('warga.edit');
     Route::post('/warga/{id}/edit', [WargaController::class, 'update'])->whereNumber('id')->name('warga.update');
     Route::post('/warga/{id}/hapus', [WargaController::class, 'destroy'])->whereNumber('id')->name('warga.destroy');

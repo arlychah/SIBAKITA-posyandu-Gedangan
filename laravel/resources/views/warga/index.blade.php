@@ -21,7 +21,7 @@
                     <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search me-1"></i>Cari</button>
                 </div>
             </div>
-            @if(auth()->user()->role === 'petugas')
+            @if(auth()->user()->role === 'kader')
                 <div class="col-md-3 d-flex align-items-end">
                     <a href="{{ route('warga.create') }}" class="btn btn-primary w-100">
                         <i class="bi bi-person-plus-fill me-2" aria-hidden="true"></i>Tambah Warga Baru
@@ -128,9 +128,11 @@
                             <i class="bi bi-people" style="font-size: 64px; opacity: 0.3;"></i><br>
                             <h5 class="mt-3">Tidak ada data warga</h5>
                             <p class="mb-4">Silakan tambahkan data warga terlebih dahulu.</p>
-                            <a href="{{ url('/warga/tambah') }}" class="btn btn-primary">
-                                <i class="bi bi-person-plus-fill me-2"></i>Tambah Warga
-                            </a>
+                            @if(auth()->user()->role === 'kader')
+                                <a href="{{ route('warga.create') }}" class="btn btn-primary">
+                                    <i class="bi bi-person-plus-fill me-2"></i>Tambah Warga
+                                </a>
+                            @endif
                         </td>
                     </tr>
                     @endforelse

@@ -30,7 +30,10 @@
             </div>
         </div>
         <a href="{{ url("/warga/{$ibu_hamil->warga->id}") }}" class="btn btn-outline-secondary w-100 mb-3">
-            <i class="bi bi-arrow-left me-2"></i>Kembali ke Detail
+            <i class="bi bi-person-vcard me-2"></i>Detail Profil
+        </a>
+        <a href="{{ route('dashboard.kader', ['kategori' => 'ibu_hamil']) }}" class="btn btn-warning w-100 mb-3">
+            <i class="bi bi-clipboard2-pulse me-2"></i>Kembali ke Entri Pemeriksaan
         </a>
     </div>
     <div class="col-lg-9">
