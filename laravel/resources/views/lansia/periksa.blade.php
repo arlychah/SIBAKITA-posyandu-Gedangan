@@ -175,6 +175,7 @@
                         <thead>
                             <tr>
                                 <th class="ps-4">Tanggal</th>
+                                <th>Status verifikasi</th>
                                 <th>Tekanan Darah</th>
                                 <th>Gula Darah</th>
                                 <th>Kolesterol</th>
@@ -186,6 +187,7 @@
                             @foreach($riwayat->sortByDesc('tanggal') as $p)
                             <tr>
                                 <td class="ps-4"><strong>@php $bln=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; echo date('d', strtotime($p->tanggal)).' '.$bln[date('n', strtotime($p->tanggal))].' '.date('Y', strtotime($p->tanggal)); @endphp</strong></td>
+                                <td><span class="badge {{ $p->verification_status === 'verified' ? 'bg-success' : ($p->verification_status === 'needs_revision' ? 'bg-warning text-dark' : (in_array($p->verification_status, ['pending', 'legacy_review'], true) ? 'bg-primary' : 'bg-secondary')) }}">{{ \App\Support\VerificationStatus::labels()[$p->verification_status] ?? 'Perlu ditinjau' }}</span>@if($p->verification_status === 'needs_revision' && $p->return_reason)<br><small class="text-muted">{{ $p->return_reason }}</small>@endif</td>
                                 <td>
                                     @if($p->tekanan_darah_sistolik && $p->tekanan_darah_diastolik)
                                     <span class="@if($p->tekanan_darah_sistolik >= 140)text-danger fw-bold @endif">

@@ -41,7 +41,7 @@ class VerificationController extends Controller
 
             $model = ExaminationRegistry::model($examType);
             $records = $model::with([self::RELATIONS[$examType], 'submitter'])
-                ->where('verification_status', $status)
+                ->when($status === 'pending', fn ($query) => $query->whereIn('verification_status', ['pending', 'legacy_review']), fn ($query) => $query->where('verification_status', $status))
                 ->orderByDesc('created_at')
                 ->limit(100)
                 ->get();

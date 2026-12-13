@@ -30,7 +30,7 @@
             @if($record->verification_status !== 'verified')
                 <a class="btn btn-outline-primary" href="{{ route('verifikasi.edit', [$type, $record->id]) }}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Ubah dengan alasan</a>
             @endif
-            @if($record->verification_status === 'pending')
+            @if(in_array($record->verification_status, ['pending', 'legacy_review'], true))
                 <form method="post" action="{{ route('verifikasi.approve', [$type, $record->id]) }}">@csrf<button class="btn btn-success" type="submit"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Verifikasi hasil</button></form>
                 <form method="post" action="{{ route('verifikasi.return', [$type, $record->id]) }}" class="d-flex gap-2">@csrf<label class="visually-hidden" for="return-reason">Alasan perbaikan wajib diisi</label><input class="form-control" id="return-reason" name="alasan" required minlength="5" maxlength="2000" placeholder="Alasan pengembalian"><button class="btn btn-warning text-dark" type="submit">Kembalikan untuk perbaikan</button></form>
             @endif

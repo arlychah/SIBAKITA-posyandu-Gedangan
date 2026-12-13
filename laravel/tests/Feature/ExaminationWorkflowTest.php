@@ -47,7 +47,7 @@ class ExaminationWorkflowTest extends TestCase
             'berat_badan' => 12.0,
             'tinggi_badan' => 90.0,
             'metode_pengukuran' => 'standing',
-        ])->assertRedirect(route('balita.periksa', $balita->id));
+        ])->assertRedirect(route('warga.show', $warga->id));
 
         $record = PemeriksaanBalita::where('balita_id', $balita->id)->firstOrFail();
         $this->assertSame('pending', $record->verification_status);
@@ -58,6 +58,18 @@ class ExaminationWorkflowTest extends TestCase
             'actor_id' => $this->kader->id,
             'aksi' => 'submitted',
         ]);
+
+        $this->actingAs($this->kader)
+            ->get(route('warga.show', $warga->id))
+            ->assertOk()
+            ->assertSee('Riwayat Pemeriksaan Balita')
+            ->assertSee('Menunggu verifikasi');
+
+        $this->actingAs($this->petugas)
+            ->get(route('verifikasi.index'))
+            ->assertOk()
+            ->assertSee($warga->nama_lengkap)
+            ->assertSee('Periksa hasil');
     }
 
     public function test_kader_can_open_and_submit_ibu_hamil_examination(): void
@@ -74,7 +86,7 @@ class ExaminationWorkflowTest extends TestCase
             'tanggal' => today()->toDateString(),
             'usia_kehamilan' => 20,
             'lila' => 24.5,
-        ])->assertRedirect(route('ibu_hamil.periksa', $ibuHamil->id));
+        ])->assertRedirect(route('warga.show', $warga->id));
 
         $this->assertDatabaseHas('pemeriksaan_ibu_hamil', [
             'ibu_hamil_id' => $ibuHamil->id,
@@ -100,7 +112,7 @@ class ExaminationWorkflowTest extends TestCase
             'tinggi_badan' => 160,
             'tekanan_darah_sistolik' => 145,
             'tekanan_darah_diastolik' => 92,
-        ])->assertRedirect(route('lansia.periksa', $lansia->id));
+        ])->assertRedirect(route('warga.show', $warga->id));
 
         $record = PemeriksaanLansia::where('lansia_id', $lansia->id)->firstOrFail();
         $this->assertSame('pending', $record->verification_status);
@@ -136,7 +148,7 @@ class ExaminationWorkflowTest extends TestCase
             'tanggal' => today()->toDateString(),
             'usia_kehamilan' => 21,
             'catatan' => 'Sudah diperiksa ulang',
-        ])->assertRedirect(route('ibu_hamil.periksa', $ibuHamil->id));
+        ])->assertRedirect(route('warga.show', $warga->id));
 
         $record->refresh();
         $this->assertSame('pending', $record->verification_status);

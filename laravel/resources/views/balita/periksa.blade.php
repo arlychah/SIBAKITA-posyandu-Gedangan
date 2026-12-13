@@ -188,6 +188,7 @@
                         <thead>
                             <tr>
                                 <th class="ps-4">Tanggal</th>
+                                <th>Status verifikasi</th>
                                 <th>BB / TB / LK</th>
                                 <th>Status Gizi (BB/U)</th>
                                 <th>Status Gizi (TB/U)</th>
@@ -199,6 +200,7 @@
                             @foreach($riwayat->sortByDesc('tanggal') as $p)
                             <tr>
                                 <td class="ps-4"><strong>@php $bln=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; echo date('d', strtotime($p->tanggal)).' '.$bln[date('n', strtotime($p->tanggal))].' '.date('Y', strtotime($p->tanggal)); @endphp</strong></td>
+                                <td><span class="badge {{ $p->verification_status === 'verified' ? 'bg-success' : ($p->verification_status === 'needs_revision' ? 'bg-warning text-dark' : (in_array($p->verification_status, ['pending', 'legacy_review'], true) ? 'bg-primary' : 'bg-secondary')) }}">{{ \App\Support\VerificationStatus::labels()[$p->verification_status] ?? 'Perlu ditinjau' }}</span>@if($p->verification_status === 'needs_revision' && $p->return_reason)<br><small class="text-muted">{{ $p->return_reason }}</small>@endif</td>
                                 <td><small>{{ $p->berat_badan }} kg / {{ $p->tinggi_badan }} cm<br>LK: {{ $p->lingkar_kepala ?: '-' }} cm</small></td>
                                 <td>@php $c = 'status-gizi-normal'; if(str_contains($p->status_gizi_bbu,'Kurang')) $c='status-gizi-kurang'; if(str_contains($p->status_gizi_bbu,'Buruk') || str_contains($p->status_gizi_bbu,'Sangat')) $c='status-gizi-buruk'; if(str_contains($p->status_gizi_bbu,'Lebih')) $c='status-gizi-lebih'; @endphp<span class="badge {{$c}}">{{$p->status_gizi_bbu}}</span></td>
                                 <td>@php $c = 'status-gizi-normal'; if(str_contains($p->status_gizi_tbu,'Pendek')) $c='status-gizi-kurang'; if(str_contains($p->status_gizi_tbu,'Sangat')) $c='status-gizi-buruk'; if(str_contains($p->status_gizi_tbu,'Tinggi') && !str_contains($p->status_gizi_tbu,'Normal')) $c='status-gizi-lebih'; @endphp<span class="badge {{$c}}">{{$p->status_gizi_tbu}}</span></td>

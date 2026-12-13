@@ -91,7 +91,7 @@ class IbuHamilController extends Controller
                 $audit->record('ibu_hamil', $record, Auth::id(), 'submitted');
             });
 
-            return redirect()->route('ibu_hamil.periksa', $id)->with('success', $correction
+            return redirect()->route('warga.show', $ibuHamil->warga->id)->with('success', $correction
                 ? 'Koreksi tersimpan dan dikirim kembali untuk verifikasi petugas.'
                 : 'Pemeriksaan tersimpan dan menunggu verifikasi petugas.');
         }

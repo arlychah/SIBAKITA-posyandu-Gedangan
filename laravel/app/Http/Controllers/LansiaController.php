@@ -96,7 +96,7 @@ class LansiaController extends Controller
                 $audit->record('lansia', $record, Auth::id(), 'submitted');
             });
 
-            return redirect()->route('lansia.periksa', $id)->with('success', $correction
+            return redirect()->route('warga.show', $lansia->warga->id)->with('success', $correction
                 ? 'Koreksi tersimpan dan dikirim kembali untuk verifikasi petugas.'
                 : 'Pemeriksaan tersimpan dan menunggu verifikasi petugas.');
         }

@@ -118,7 +118,7 @@ class BalitaController extends Controller
                 ? 'Koreksi tersimpan dan dikirim kembali untuk verifikasi petugas.'
                 : 'Pemeriksaan tersimpan dan menunggu verifikasi petugas.';
 
-            return redirect()->route('balita.periksa', $balita->id)->with('success', $message);
+            return redirect()->route('warga.show', $balita->warga->id)->with('success', $message);
         }
 
         $riwayat = PemeriksaanBalita::where('balita_id', $id)->orderByDesc('tanggal')->get();
